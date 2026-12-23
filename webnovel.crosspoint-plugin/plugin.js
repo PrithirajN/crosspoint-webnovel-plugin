@@ -1285,7 +1285,7 @@
       }
     }
 
-    function card(f, inLib) {
+    function card(f, inLib, removable) {
       const d = document.createElement("div");
       d.className = "card";
       const coverUrl = f.coverUrl || (inLib && inLib.coverUrl) || "";
@@ -1316,6 +1316,21 @@
         r.textContent = "Re-download all";
         r.onclick = () => { if (confirm("Download every chapter again?")) job(() => sync(f.url, Object.assign(options(), { fresh: true }))); };
         d.appendChild(r);
+        if (removable && f.id) {
+          const x = document.createElement("button");
+          x.textContent = "Remove";
+          x.onclick = () => {
+            if (!confirm("Remove \"" + f.title + "\" from My novels? Its EPUB file stays on the reader; it just won't be checked or updated any more.")) return;
+            job(async () => {
+              const lib = await loadLibrary();
+              if (!lib[f.id]) { log("Not in My novels any more: " + f.title); return; }
+              delete lib[f.id];
+              await saveLibrary(lib);
+              log("Removed from My novels (EPUB kept): " + f.title);
+            });
+          };
+          d.appendChild(x);
+        }
       }
       return d;
     }
@@ -1327,7 +1342,7 @@
       const ids = Object.keys(lib);
       if (!ids.length) { box.textContent = "Nothing downloaded yet."; return; }
       ids.sort((a, b) => lib[a].title.localeCompare(lib[b].title))
-        .forEach((id) => box.appendChild(card(Object.assign({ id }, lib[id], { chapters: null }), lib[id])));
+        .forEach((id) => box.appendChild(card(Object.assign({ id }, lib[id], { chapters: null }), lib[id], true)));
     }
 
     // ---- results (search or browse): 5 at a time, fetching the next Royal Road page when needed

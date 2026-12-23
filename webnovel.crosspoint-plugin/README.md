@@ -25,6 +25,7 @@ Pick **Royal Road**, **Scribble Hub** or **AO3** next to the search box (pasted 
 - **Update link**: bookmark the link it shows (or add it to your home screen). Opening it while File Transfer is on starts Update all by itself; there's a Check all link too.
 - Updates keep your reading position and highlights: the plugin saves them before replacing the book and puts them back afterwards, matched to the same chapters (bookmarks are kept by the reader itself).
 - **Re-download all** fetches every chapter again (use it if the author edited old chapters).
+- **Remove** (in *My novels*) takes a novel out of `library.json`, so it is no longer checked or updated. Its EPUB file is kept.
 - **Chapter range** (under the search box): fill *from* and/or *to* before tapping Download or Update. The range is remembered for that novel. Leave *to* empty to start at a chapter and keep getting new ones on later updates; type *from* 1 with *to* empty to go back to the whole novel.
 - **Include chapter images**: on by default. Images are shrunk to grayscale JPEGs (max 480×800) for the X4. Turn it off for smaller files.
 - Genres appear on the title page, in the EPUB's metadata, and on the result cards.
